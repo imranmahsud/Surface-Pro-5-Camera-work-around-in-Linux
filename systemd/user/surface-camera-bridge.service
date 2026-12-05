@@ -1,0 +1,13 @@
+[Unit]
+Description=Surface Camera to V4L2 Loopback Bridge
+After=pipewire.service
+Wants=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/gst-launch-1.0 -q pipewiresrc target-object="libcamera_input.__SB_.PCI0.I2C2.CAMF" ! video/x-raw,width=1280,height=720,framerate=30/1 ! queue ! videoconvert ! v4l2sink device=/dev/video20
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

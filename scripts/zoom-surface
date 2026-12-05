@@ -1,0 +1,22 @@
+#!/bin/bash
+# Zoom launcher wrapper with automatic Surface camera bridge management
+
+# 1. Ensure loopback device exists
+if [ ! -e /dev/video20 ]; then
+    sudo modprobe v4l2loopback 2>/dev/null || true
+fi
+
+# 2. Start camera bridge service
+systemctl --user start surface-camera-bridge.service 2>/dev/null || true
+
+# 3. Run Zoom
+/opt/zoom/ZoomLauncher "$@"
+ZOOM_EXIT=$?
+
+# 4. Stop camera bridge once Zoom is closed
+sleep 1
+if ! pgrep -f /opt/zoom/zoom >/dev/null 2>&1; then
+    systemctl --user stop surface-camera-bridge.service 2>/dev/null || true
+fi
+
+exit $ZOOM_EXIT

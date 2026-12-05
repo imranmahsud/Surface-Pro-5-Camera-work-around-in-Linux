@@ -1,0 +1,1 @@
+KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ATTR{name}=="Surface Camera", GROUP="video", MODE="0666", TAG+="uaccess"

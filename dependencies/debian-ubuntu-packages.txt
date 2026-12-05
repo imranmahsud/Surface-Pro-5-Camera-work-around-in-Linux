@@ -1,0 +1,24 @@
+# Debian / Ubuntu APT dependencies for Surface Pro 5 Camera Workaround
+# Install with: xargs -a dependencies/debian-ubuntu-packages.txt sudo apt-get install -y
+
+# V4L2 Loopback kernel module and tools
+v4l2loopback-dkms
+v4l2loopback-utils
+
+# libcamera & IPA modules (note: library package name may vary by distro version, e.g. libcamera0.4 on Debian 13)
+libcamera-ipa
+libcamera-tools
+libcamera-v4l2
+
+# PipeWire & libcamera SPA plugin
+pipewire
+wireplumber
+libspa-0.2-libcamera
+
+# GStreamer pipeline plugins (pipewiresrc, videoconvert, v4l2sink)
+gstreamer1.0-tools
+gstreamer1.0-pipewire
+gstreamer1.0-libcamera
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
